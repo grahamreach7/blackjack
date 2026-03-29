@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student vs Professor Weltman</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Background Music -->
+    <audio id="menu-music" loop>
+        <source src="menu.music.mp3" type="audio/mpeg">
+        <source src="menu-music.ogg" type="audio/ogg">
+    </audio>
+    <audio id="game-music" loop>
+        <source src="menu.music.mp3" type="audio/mpeg">
+        <source src="game-music.ogg" type="audio/ogg">
+    </audio>
+</head>
+<body>
+    <div id="menu">
+        <h1>Student vs Professor Weltman</h1>
+        <p id="fund-display">Your current fund: $100,000</p>
+        <p>Enter your stake amount from your fund.</p>
+        <input type="number" id="stake-input" min="1" max="100000" value="1000" step="10">
+        <button id="begin">Begin</button>
+        <button id="shop-btn">Shop</button>
+        <button id="help-btn">Help</button>
+        <button id="music-toggle" style="margin-top: 20px; padding: 10px 20px; background-color: #666; color: white; border: none; border-radius: 5px; cursor: pointer;">🔊 Music</button>
+    </div>
+    <div id="game" style="display: none;">
+        <div id="bankroll">Bankroll: $1000</div>
+        <div id="bet-section">
+            <h3>Place your bet:</h3>
+            <input type="number" id="custom-bet" min="1" placeholder="Enter bet amount">
+            <button id="place-custom-bet">Place Bet</button>
+        </div>
+        <div id="players" style="display: none;">
+            <div id="player1">
+                <h2>Player</h2>
+                <div id="player1-cards"></div>
+                <div id="player1-score">Score: 0</div>
+                <button id="hit1">Hit</button>
+                <button id="stand1">Stand</button>
+                <button id="double-down">Double Down</button>
+                <button id="split">Split</button>
+            </div>
+            <div id="player2">
+                <h2>Professor Weltman</h2>
+                <div id="player2-cards"></div>
+                <div id="player2-score">Score: 0</div>
+            </div>
+            <div id="message"></div>
+            <button id="back-to-menu">Back to Menu</button>
+        </div>
+    </div>
+    <div id="shop" style="display: none;">
+        <h1>Definitions</h1>
+        <p id="shop-fund-display">Your current fund: $100,000</p>
+        <div class="definitions-list">
+            <div class="definition-item">
+                <h3>Standard Error</h3>
+                <p class="definition-description">Statistical concept. Cost: $500</p>
+                <div class="definition-text" id="standard-error-definition" style="display: none;">
+                    <strong>Definition:</strong> the variability in sample means
+                </div>
+                <button class="buy-btn" data-item="standard-error" data-cost="500">Buy</button>
+            </div>
+            <div class="definition-item">
+                <h3>Constant T Excel Formula</h3>
+                <p class="definition-description">Excel function for T distribution. Cost: $500</p>
+                <div class="definition-text" id="constant-t-excel-formula-definition" style="display: none;">
+                    <strong>Definition:</strong> =T.INV.2T(area in both tails, df)
+                </div>
+                <button class="buy-btn" data-item="constant-t-excel-formula" data-cost="500">Buy</button>
+            </div>
+            <div class="definition-item">
+                <h3>Constant Z Excel Formula</h3>
+                <p class="definition-description">Excel function for normal distribution. Cost: $500</p>
+                <div class="definition-text" id="constant-z-excel-formula-definition" style="display: none;">
+                    <strong>Definition:</strong> =NORM.S.INV(single tail area)
+                </div>
+                <button class="buy-btn" data-item="constant-z-excel-formula" data-cost="500">Buy</button>
+            </div>
+            <div class="definition-item">
+                <h3>The Goal of Confidence Intervals</h3>
+                <p class="definition-description">Core interpretation concept. Cost: $500</p>
+                <div class="definition-text" id="the-goal-of-confidence-intervals-definition" style="display: none;">
+                    <strong>Definition:</strong> to capture the true population value. A range that likely contains the truth
+                </div>
+                <button class="buy-btn" data-item="the-goal-of-confidence-intervals" data-cost="500">Buy</button>
+            </div>
+        </div>
+        <button id="back-to-menu-from-shop">Back to Menu</button>
+    </div>
+
+    <div id="help" style="display: none;">
+        <h1>Help & Instructions</h1>
+        <div class="help-panel">
+            <h2 style="color: #ffd700; text-align: center;">Game Overview</h2>
+            <p><strong>Student vs Professor Weltman</strong> is an educational blackjack game with built-in statistics learning!</p>
+            
+            <h3 style="color: #daa520;">Quick Start:</h3>
+            <ul style="line-height: 1.8;">
+                <li>Start with $100,000 bankroll</li>
+                <li>Enter a stake to play a hand</li>
+                <li>Try to beat Professor Weltman's hand without going over 21</li>
+                <li>Win hands unlock random definition study popups</li>
+                <li>Lose hands present confidence interval problems to solve</li>
+            </ul>
+            
+            <h3 style="color: #daa520;">Features:</h3>
+            <ul style="line-height: 1.8;">
+                <li><strong>Definitions Shop</strong> - Purchase statistical concepts for $500 each</li>
+                <li><strong>Study Popups</strong> - Learn definitions randomly after wins</li>
+                <li><strong>CI Problems</strong> - Solve real confidence interval equations after losses</li>
+                <li><strong>Music Toggle</strong> - Enable/disable background music</li>
+            </ul>
+            
+            <h3 style="color: #daa520;">Card Values:</h3>
+            <ul style="line-height: 1.8;">
+                <li>2-10: Face value</li>
+                <li>J, Q, K: 10 points</li>
+                <li>Goal: 21 or closest without busting</li>
+            </ul>
+            
+            <h3 style="color: #daa520;">Payouts:</h3>
+            <ul style="line-height: 1.8;">
+                <li>Blackjack (2 cards = 21): 1.5x bet</li>
+                <li>Beat dealer: 1x bet</li>
+                <li>Tie: Bet returned</li>
+                <li>Lose/Bust: Lose bet</li>
+            </ul>
+        </div>
+        
+        <div class="help-actions">
+            <h3 style="color: #ffd700;">📥 Download Full Guide</h3>
+            <p style="color: #fff; margin-bottom: 10px;">Get detailed instructions, strategy tips, and all confidence interval problems</p>
+            <button id="download-guide" class="help-download-btn help-download-guide">Download Game Guide (TXT)</button>
+            <button id="download-excel" class="help-download-btn help-download-excel">Download Class Recordings</button>
+            <p id="excel-download-note" class="help-note">Add your Excel file to this folder to enable the workbook download.</p>
+        </div>
+        
+        <button id="back-to-menu-from-help">Back to Menu</button>
+    </div>
+    <div id="definition-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <h2>📚 Study Time!</h2>
+            <div id="popup-definition-content">
+                <h3 id="popup-definition-title">Standard Error</h3>
+                <p id="popup-definition-text"><strong>Definition:</strong> the variability in sample means</p>
+            </div>
+            <button id="close-popup">Continue Playing</button>
+        </div>
+    </div>
+
+    <!-- Confidence Interval Problem Popup -->
+    <div id="confidence-interval-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <h2>📊 Confidence Interval Problem</h2>
+            <div id="confidence-interval-content">
+                <p id="ci-problem-text"><strong>Problem:</strong> Develop a 95% confidence interval to estimate the proportion of adults that contacted their physician in response to a TV ad they saw.</p>
+                <p><strong>Data:</strong></p>
+                <ul id="ci-data-list">
+                    <li>Total responses: 693</li>
+                    <li>"Yes" responses: 104</li>
+                    <li>"No" responses: 589</li>
+                </ul>
+                <button id="reveal-answer-btn">Reveal Answer</button>
+                <div id="ci-answer" style="display: none; margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-left: 4px solid #4CAF50;">
+                    <div id="ci-answer-content">
+                        <p><strong>Solution:</strong></p>
+                        <p>Sample proportion: p̂ = 104/693 ≈ 0.1501</p>
+                        <p>Standard Error: SE = √[p̂(1-p̂)/n] ≈ 0.0136</p>
+                        <p>Margin of Error (z* = 1.96): ME ≈ 0.0266</p>
+                        <p><strong>95% Confidence Interval:</strong></p>
+                        <p style="font-size: 18px; color: #2196F3;"><strong>(0.1235, 0.1767) or (12.35%, 17.67%)</strong></p>
+                        <p>We are 95% confident that the true proportion of adults who contacted their physician in response to a TV ad is between 12.35% and 17.67%.</p>
+                    </div>
+                </div>
+            </div>
+            <button id="close-ci-popup">Continue Playing</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

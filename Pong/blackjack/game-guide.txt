@@ -1,0 +1,79 @@
+STUDENT VS PROFESSOR WELTMAN - GAME GUIDE
+
+=== HOW TO PLAY ===
+
+1. START THE GAME
+   - Enter your stake amount (how much of your $100,000 fund to bring to the table)
+   - Click "Begin" to start playing against Professor Weltman
+
+2. PLACE YOUR BET
+   - Enter a bet amount between 1 and your bankroll
+   - Click "Place Bet" to start a hand
+
+3. CARD RULES
+   - You and Professor Weltman each get 2 cards face-up (dealer shows 1 face-down)
+   - Goal: Get closer to 21 than the dealer without going over
+   - Face cards (J, Q, K) = 10 points
+   - Number cards = face value
+   - Going over 21 = BUST (you lose automatically)
+
+4. YOUR ACTIONS
+   - HIT: Take another card
+   - STAND: Stop taking cards (dealer then plays)
+   - DOUBLE DOWN: Double your bet and take exactly one more card
+   - SPLIT: (Coming soon) Split pairs into two hands
+
+5. WINNING & PAYOUTS
+   - Natural 21 (2 cards): Win 1.5x your bet
+   - Regular 21 (3+ cards): Win 1x your bet
+   - Beat professor without busting: Win 1x your bet
+   - Both bust: Bet returned
+   - Dealer wins: Lose your bet
+   - Tie: Bet returned
+
+=== DEFINITIONS SHOP ===
+
+Visit the Shop to purchase statistical definitions. Cost is $500 each.
+Once purchased, you'll see a random definition each time you WIN a hand!
+
+Available definitions:
+- Standard Error
+- Constant T Excel Formula
+- Constant Z Excel Formula
+- The Goal of Confidence Intervals
+
+=== LOSING & LEARNING ===
+
+When you LOSE a hand, you'll get a Confidence Interval problem to solve.
+Click "Reveal Answer" to see the solution - try solving it yourself first!
+
+Problems included:
+- TV ad physician contact survey (95% CI)
+- Golf tee time satisfaction (95% CI)
+- Restaurant dining satisfaction (90% CI)
+- Online shopping preferences (75% CI)
+
+=== GAME MENU ===
+
+- Begin: Start a new game
+- Shop: Purchase definitions
+- Music: Toggle background music on/off
+- Back to Menu: Return to main menu from game
+
+=== TIPS ===
+
+1. Manage your bankroll - don't bet your entire fund at once
+2. Learn the confidence interval problems - they're real statistics!
+3. Purchase all definitions to improve your study materials
+4. The dealer must hit on 16 or lower, stand on 17 or higher (standard rules)
+
+=== RULES SUMMARY ===
+
+- Blackjack (21 on first 2 cards): Pays 3:2
+- Regular 21: Pays 1:1
+- Dealer shows one card until you stand
+- Dealer hits on 16 or less
+- Dealer stands on 17 or more
+- You win if you're closer to 21 than the dealer (without busting)
+
+Good luck! Remember: this is both a game AND a learning tool!
